@@ -1,7 +1,7 @@
 <h1 align="center">Modern Clock for Quickshell</h1>
 
 <p align="center">
-  <img src="/image/2026-04-15-232947_hyprshot.png" width="750" alt="Modern Clock Widget Demo"/>
+  <img src="/image/IMG_6426.PNG" width="750" alt="Modern Clock Widget Demo"/>
 </p>
 
 <p align="center">
