@@ -8,8 +8,6 @@
   ✨ Lightweight clock widget for Quickshell.<br>
   Displays day, date and time with modern fonts and beautiful drop shadow.<br>
   Super easy to configure — just edit a few blocks to set position ⏰.<br>
-  Works only on Window Managers! 
-  <strong>Hyprland ✅ • Sway ✅ • Wayfire ✅ • River ✅</strong>
 </p>
 
 ---
