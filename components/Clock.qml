@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
@@ -6,16 +8,15 @@ import ".." as Config
 PanelWindow {
     Config.Settings { id: settings }
 
-    anchors.top: settings.anchorTop
-    anchors.right: settings.anchorRight
-    anchors.left: settings.anchorLeft
-    anchors.bottom: settings.anchorBottom
-    margins.top: settings.marginTop
-    margins.right: settings.marginRight
-    margins.left: settings.marginLeft
-    margins.bottom: settings.marginBottom
+    anchors {
+        top: true
+        right: true
+        left: true
+        bottom: true
+    }
 
-    WlrLayershell.layer: WlrLayer.Background
+    mask: editor.inputRegion
+    WlrLayershell.layer: editor.editing ? WlrLayer.Overlay : WlrLayer.Background
     WlrLayershell.namespace: "clock-widget"
     WlrLayershell.exclusiveZone: -1
     color: "transparent"
@@ -56,8 +57,20 @@ PanelWindow {
         }
     }
 
+    ClockEditor {
+        id: editor
+        anchors.fill: parent
+        config: settings
+        content: lines
+    }
+
     Column {
-        anchors.centerIn: parent
+        id: lines
+        parent: editor
+        x: editor.clockX
+        y: editor.clockY
+        scale: editor.clockScale
+        transformOrigin: Item.TopLeft
         spacing: settings.lineSpacing
 
         ClockLine {

@@ -31,6 +31,29 @@ Edit only `~/.config/quickshell/Settings.qml` to customize the clock.
 - Adjust `shadowX` and `shadowY` for the date and time, and `weekdayShadowX` and `weekdayShadowY` for the weekday.
 - Adjust font sizes, line and letter spacing, screen anchors and margins in the same file.
 
+## Interactive Layout Editor
+
+With the clock running, open the editor from a terminal:
+
+```bash
+qs ipc call clock edit
+```
+
+Drag inside the frame with the left mouse button to move the clock. Drag any corner to resize it proportionally. The grid is a visual guide only.
+
+- **Cancel** discards your changes and exits.
+- **Reset** previews the position, margins and original size from `Settings.qml`. Choose **Done** to clear the saved override.
+- **Done** saves the layout and exits. The clock returns to the background and lets clicks pass through.
+
+Quickshell stores the scale and relative position in `clock-layout.json` under `Quickshell.stateDir`. The layout adapts to the available screen space. Editing never rewrites `Settings.qml`.
+
+In the **Editor** section of `Settings.qml`:
+
+- Set `editorEnabled` to `false` to disable editing or `restoreSavedLayout` to `false` to ignore saved layouts at startup.
+- Use `showEditGrid`, `gridSpacing` (pixels) and `gridOpacity` (0–1) to customize the grid.
+- Set `editorAccentColor` for the frame, handles and Done button.
+- Set `minScale` and `maxScale` relative to the original size (1.0). The clock always scales down to fit the screen.
+
 ## 📦 Installation
 
 1. Clone the repository

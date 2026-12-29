@@ -53,4 +53,15 @@ QtObject {
     property int weekdayLetterSpacing: 10
     property int bottomLetterSpacing: 0
 
-    }
+    //--Editor--
+    property bool editorEnabled: true       // Allow "qs ipc call clock edit".
+    property bool restoreSavedLayout: true  // Apply the saved layout at startup.
+    property bool showEditGrid: true        // Decorative only, no snapping.
+    property int gridSpacing: 48            // Distance between grid lines in pixels.
+    property real gridOpacity: 0.12         // From 0 (invisible) to 1 (opaque).
+    property color editorAccentColor: "#81c5ff" // Frame, handles and Done button.
+
+    // Scale limits relative to the font sizes above. The clock must fit the screen.
+    property real minScale: 0.5
+    property real maxScale: 3.0
+}
