@@ -1,6 +1,6 @@
 import Quickshell
-import "./Widget"
+import "components"
 
 ShellRoot {
-  Clock {}
+    Clock {}
 }

@@ -7,17 +7,15 @@
 <p align="center">
   ✨ Lightweight clock widget for Quickshell.<br>
   Displays day, date and time with modern fonts and beautiful drop shadow.<br>
-  Super easy to configure — just edit a few blocks to set position ⏰.<br>
+  Super easy to configure — just edit <code>Settings.qml</code> to set position ⏰.<br>
 </p>
 
 ---
 
 <h2 align="center">Choose the font you want to use</h2>
 <h4 align="center">
-|font_anurati|
-|font_beyno  |             | font_poppins |
-|font_azedo  |             | font_varela |
-|font_serif  |             | font_lato |
+Anurati.otf | BEYNO.otf | Azedo-Bold.otf | Elianto-Regular.otf<br>
+InstrumentSerif-Regular.ttf | Poppins.ttf | VarelaRound-Regular.ttf | Lato-Italic.ttf
 </h4>
 <h1 align="center">Features ✨</h1>
 
@@ -26,8 +24,12 @@
 - Fully customizable position and style
 - Plug-and-play for popular Wayland compositors
 
-Example configuration
-the clock settings are in the video /image/example.mp4
+Edit only `~/.config/quickshell/Settings.qml` to customize the clock.
+
+- Set `topFont` (weekday) and `bottomFont` (date and time) to filenames from `assets/fonts/`.
+- Use `textColor: "#ffffff"` for white text and `shadowColor: "#55000000"` for translucent black shadows. Set `shadowColor` to `"transparent"` to hide them.
+- Adjust `shadowX` and `shadowY` for the date and time, and `weekdayShadowX` and `weekdayShadowY` for the weekday.
+- Adjust font sizes, line and letter spacing, screen anchors and margins in the same file.
 
 ## 📦 Installation
 
@@ -42,8 +44,8 @@ mkdir -p ~/.config/quickshell
 
 3. Copy widget files
 ```bash
-cp -r Modern-Clock-for-Quickshell/Widget ~/.config/quickshell/
-cp Modern-Clock-for-Quickshell/shell.qml ~/.config/quickshell/
+cd Modern-Clock-for-Quickshell
+cp -r components assets shell.qml Settings.qml ~/.config/quickshell/
 ```
 
 4. Run
